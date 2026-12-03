@@ -17,11 +17,11 @@ async function ProgramResults({searchParams} : Pick<PageProps<"/programs">, "sea
   const {q,page} = await searchParams;
   const term = typeof q === "string" ? q: "";
 
-  const clubList : Program[] = await getPrograms();
+  const programList : Program[] = await getPrograms();
   await connection();
 
   // si tengo tiempo renombraría eso a algo generico
-  const refinedList = filterPrograns(clubList , term);
+  const refinedList = filterPrograns(programList , term);
   const {students, current, totalPages, total} = paginate(refinedList, Number(page) || 1, PAGE_SIZE);
 
   return (
