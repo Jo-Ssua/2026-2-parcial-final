@@ -4,11 +4,28 @@ type Searchable = {
     id: string
 }
 
+type ProgramSearcheable = {
+    name: string;
+    description?: string | null;
+    id: string
+}
+
+
 export function filterStudents<T extends Searchable>(students: T[], term=""): T[]{
     const value = term.trim().toLowerCase();
     if(!value) return students;
     return students.filter((student) =>
     [student.id, student.name, student.nickname]
+    .some((field)=> 
+        field.toLowerCase().includes(value)))
+}
+
+
+export function filterPrograns<T extends ProgramSearcheable>(programs: T[], term=""): T[]{
+    const value = term.trim().toLowerCase();
+    if(!value) return programs;
+    return programs.filter((program) =>
+    [program.id, program.name, program.description ?? ""]
     .some((field)=> 
         field.toLowerCase().includes(value)))
 }
