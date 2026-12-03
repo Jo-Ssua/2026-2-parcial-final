@@ -1,6 +1,7 @@
 // TODO Reto 2: detalle del programa con sus estudiantes, generateMetadata y notFound()
 // TODO Reto 4: formulario para asignar estudiantes (AssignStudentsForm)
 
+import { AssignStudentsForm } from "@/components/programs/AssignStudentsForm";
 import { Program } from "@/interfaces/program.interface";
 import { getProgram, getPrograms } from "@/lib/program-api";
 import { Metadata } from "next";
@@ -11,7 +12,7 @@ import { Suspense } from "react";
 async function getProgramById(id:string){
   "use cache"
   cacheLife("minutes");
-  cacheTag("clubs", `club-${id}`)
+  cacheTag("programs", `program-${id}`)
 
   const program : Program | null = await getProgram(id);
   return { program, generatedAt: new Date().toISOString() };
@@ -51,11 +52,11 @@ async function ProgramDetail({params} : Pick<PageProps<"/programs/[id]">, "param
                     {member.name}: {member.email}
                 </li>
             ))) : (
-                <li>Este programs no tiene estudiantes</li>
+                <li>Este programa no tiene estudiantes</li>
             )}
         </ul>
 
-
+        <AssignStudentsForm programId={program.id}/>
 
 
         <p className='text-xs text-gray-500'> Generado el {generatedAt}</p>
