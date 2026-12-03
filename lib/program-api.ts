@@ -24,7 +24,9 @@ export async function getProgram(id : string){
         return data;  
         
     } catch (error) {
-        if (error instanceof ApiError && error.status === 404) return null;
+        if (error instanceof ApiError && error.status === 404 || 
+            error instanceof ApiError && error.status === 400
+        ) return null;
         throw error;        
     }
 }
