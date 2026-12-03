@@ -34,7 +34,7 @@ async function ProgramResults({searchParams} : Pick<PageProps<"/programs">, "sea
           <p className='rounded-lg bg-white p-6 text-center text-slate-500'>No se encontraron programas con {term}</p>
         )}
         <footer className='flex flex-wrap items-center justify-between gap-3'>
-          <p className='text-sm text-slate-500'>{total} Clubs</p>
+          <p className='text-sm text-slate-500'>{total} programas</p>
           <Paginator
           basePath='/programs'
           page={current}
@@ -51,11 +51,11 @@ async function ProgramResults({searchParams} : Pick<PageProps<"/programs">, "sea
 
 export default function ProgramsPage({searchParams} : PageProps<"/programs">) {
   return (
-      <Section id="clubs" title="Clubes">
+      <Section id="programas" title="Programas">
        <Suspense>
-         <SearchInput placeholder='Busca por nombre o descripción' label='Search clubs'/>
+         <SearchInput placeholder='Busca por nombre o descripción' label='Search programs'/>
        </Suspense>
-       <Suspense fallback={<p className='text-2xl text-gray-500'>Cargando clubes...</p>}>
+       <Suspense fallback={<p className='text-2xl text-gray-500'>Cargando programas...</p>}>
                <ProgramResults searchParams={searchParams}/>
        </Suspense>
        </Section>
