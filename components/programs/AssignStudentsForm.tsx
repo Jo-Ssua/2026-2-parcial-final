@@ -15,7 +15,7 @@ export const AssignStudentsForm = ({programId} : {programId : string }) => {
     <form action={formAction} className='grid max-w-md gap-4'>
       <Input
       label='Students to add (separated by coma)'
-      name='Student IDs'
+      name='students'
       />
       { state.error && (
           <p role='alert' className='text-sm text-red-500'>
