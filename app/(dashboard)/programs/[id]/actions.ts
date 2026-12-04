@@ -17,7 +17,7 @@ export async function addMembersAction(
     const token = await getToken();
     if(!token) redirect(`/login?from=/programs/${programId}`);
 
-    const studentIds = String(formData.get("studentIds") ?? "")
+    const studentIds = String(formData.get("students") ?? "")
         .split(",")
         .map((email) => email.trim())
         .filter(Boolean)
